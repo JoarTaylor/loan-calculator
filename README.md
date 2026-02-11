@@ -21,3 +21,9 @@
 npm i
 npm run dev
 ```
+
+### How to run tests
+
+```bash
+npm run test
+```
