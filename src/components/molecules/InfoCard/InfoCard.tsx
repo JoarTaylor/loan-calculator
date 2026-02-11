@@ -18,7 +18,7 @@ const InfoCard: FC<Props> = ({
   descriptions,
   isLoading,
 }) => {
-  const containerClass = cn("p-2 rounded min-h-32", className);
+  const containerClass = cn("p-2 rounded min-h-30", className);
 
   if (isLoading) {
     return (

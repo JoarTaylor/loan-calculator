@@ -1,12 +1,7 @@
 import useCreateLoanCalculation from "@/api/hooks/useCreateLoanCalculation";
 import useIndustries from "@/api/hooks/useIndustries";
 import { Button } from "@/components/ui/button";
-import {
-  Field,
-  FieldDescription,
-  FieldGroup,
-  FieldLabel,
-} from "@/components/ui/field";
+import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import {
   InputGroup,
   InputGroupAddon,
@@ -56,95 +51,90 @@ const CalculationForm: FC<Props> = () => {
       <div className="h-4" />
       <h4 className="font-bold">Company information</h4>
 
-      <FieldGroup>
-        <Field>
-          <FieldLabel className="w-full" htmlFor="industryId">
-            Industry
-          </FieldLabel>
-          <Select
-            onValueChange={(val) => setValue("industryId", val as "hotel")}
-            value={watchedIndustryId}
-          >
-            <SelectTrigger className="w-45">
-              <SelectValue placeholder={"Select industry"} />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                {industries?.data.map(({ id, name }) => {
-                  return (
-                    <SelectItem key={id} value={id}>
-                      {name}
-                    </SelectItem>
-                  );
-                })}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
-          <FieldDescription>
-            {formState.errors.industryId?.message}
-          </FieldDescription>
-        </Field>
-        <Field>
-          <FieldLabel htmlFor="monthlyRevenue">Monthly Revenue</FieldLabel>
-          <InputGroup>
-            <InputGroupInput
-              id="monthlyRevenue"
-              value={
-                monthlyRevenue ? formatCurrency(monthlyRevenue) : undefined
-              }
-              placeholder="123 456"
-              onChange={(e) =>
-                setValue("monthlyRevenue", parseCurrency(e.target.value), {
-                  shouldValidate: true,
-                })
-              }
-            />
-            <InputGroupAddon align="inline-end">kr</InputGroupAddon>
-          </InputGroup>
+      <Field>
+        <FieldLabel className="w-full" htmlFor="industryId">
+          Industry
+        </FieldLabel>
+        <Select
+          onValueChange={(val) => setValue("industryId", val as "hotel")}
+          value={watchedIndustryId}
+        >
+          <SelectTrigger data-testid="industryId" className="w-45">
+            <SelectValue placeholder={"Select industry"} />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectGroup>
+              {industries?.data.map(({ id, name }) => {
+                return (
+                  <SelectItem key={id} value={id}>
+                    {name}
+                  </SelectItem>
+                );
+              })}
+            </SelectGroup>
+          </SelectContent>
+        </Select>
+        <FieldDescription>
+          {formState.errors.industryId?.message}
+        </FieldDescription>
+      </Field>
+      <Field>
+        <FieldLabel htmlFor="monthlyRevenue">Monthly Revenue</FieldLabel>
+        <InputGroup>
+          <InputGroupInput
+            data-testid="monthlyRevenue"
+            id="monthlyRevenue"
+            value={monthlyRevenue ? formatCurrency(monthlyRevenue) : undefined}
+            placeholder="123 456"
+            onChange={(e) =>
+              setValue("monthlyRevenue", parseCurrency(e.target.value), {
+                shouldValidate: true,
+              })
+            }
+          />
+          <InputGroupAddon align="inline-end">kr</InputGroupAddon>
+        </InputGroup>
 
-          <FieldDescription>
-            {formState.errors.monthlyRevenue?.message}
-          </FieldDescription>
-        </Field>
-      </FieldGroup>
+        <FieldDescription>
+          {formState.errors.monthlyRevenue?.message}
+        </FieldDescription>
+      </Field>
       <h4 className="font-bold">Loan Request</h4>
-      <FieldGroup>
-        <Field>
-          <FieldLabel htmlFor="loanAmount">Loan Amount</FieldLabel>
-          <InputGroup>
-            <InputGroupInput
-              placeholder="123 456"
-              id="loanAmount"
-              value={loanAmount ? formatCurrency(loanAmount) : undefined}
-              onChange={(e) =>
-                setValue("loanAmount", parseCurrency(e.target.value), {
-                  shouldValidate: true,
-                })
-              }
-            />
-            <InputGroupAddon align="inline-end">kr</InputGroupAddon>
-          </InputGroup>
+      <Field>
+        <FieldLabel htmlFor="loanAmount">Loan Amount</FieldLabel>
+        <InputGroup>
+          <InputGroupInput
+            placeholder="123 456"
+            id="loanAmount"
+            value={loanAmount ? formatCurrency(loanAmount) : undefined}
+            onChange={(e) =>
+              setValue("loanAmount", parseCurrency(e.target.value), {
+                shouldValidate: true,
+              })
+            }
+          />
+          <InputGroupAddon align="inline-end">kr</InputGroupAddon>
+        </InputGroup>
 
-          <FieldDescription>
-            {formState.errors.loanAmount?.message}
-          </FieldDescription>
-        </Field>
-        <Field>
-          <FieldLabel htmlFor="loanTermMonths">Repayment duration</FieldLabel>
-          <InputGroup>
-            <InputGroupInput
-              placeholder="6"
-              id="loanTermMonths"
-              {...register("loanTermMonths", { valueAsNumber: true })}
-            />
-            <InputGroupAddon align="inline-end">months</InputGroupAddon>
-          </InputGroup>
+        <FieldDescription>
+          {formState.errors.loanAmount?.message}
+        </FieldDescription>
+      </Field>
+      <Field>
+        <FieldLabel htmlFor="loanTermMonths">Repayment duration</FieldLabel>
+        <InputGroup>
+          <InputGroupInput
+            placeholder="6"
+            id="loanTermMonths"
+            {...register("loanTermMonths", { valueAsNumber: true })}
+          />
+          <InputGroupAddon align="inline-end">months</InputGroupAddon>
+        </InputGroup>
 
-          <FieldDescription>
-            {formState.errors.loanTermMonths?.message}
-          </FieldDescription>
-        </Field>
-      </FieldGroup>
+        <FieldDescription>
+          {formState.errors.loanTermMonths?.message}
+        </FieldDescription>
+      </Field>
       <div className="flex justify-end pt-4">
         <Button
           className={"w-full cursor-pointer bg-purple-700 hover:bg-purple-500"}
