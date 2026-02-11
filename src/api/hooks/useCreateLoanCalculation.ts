@@ -12,7 +12,10 @@ const useCreateLoanCalculation = () => {
   return useMutation<CalculationResponse, ErrorResponse, CalulateBody, unknown>(
     {
       mutationFn: api.loans.calculate,
-      onError: (e) => toast.error(e.message),
+      onError: (e) => {
+        console.log(e);
+        toast.error(e.messages.join(", "));
+      },
     }
   );
 };

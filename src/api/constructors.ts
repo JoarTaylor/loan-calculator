@@ -1,4 +1,4 @@
-import type { AxiosInstance, AxiosRequestConfig } from "axios";
+import { AxiosError, type AxiosInstance, type AxiosRequestConfig } from "axios";
 
 export class Endpoint {
   constructor(
@@ -25,13 +25,21 @@ export class Endpoint {
     data?: Record<string, NonNullable<unknown>>,
     config?: AxiosRequestConfig
   ) => {
-    const { data: responseData } = await this.axiosInstance.post<Response>(
-      `${this.name}${url}`,
-      data,
-      config
-    );
+    try {
+      const { data: responseData } = await this.axiosInstance.post<Response>(
+        `${this.name}${url}`,
+        data,
+        config
+      );
 
-    return responseData;
+      return responseData;
+    } catch (error) {
+      if (error instanceof AxiosError && error.response?.data) {
+        throw error.response.data;
+      }
+
+      throw error;
+    }
   };
 
   protected delete = <Response>(url?: string, config?: AxiosRequestConfig) => {

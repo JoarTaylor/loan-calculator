@@ -32,12 +32,14 @@ const CalculationForm: FC<Props> = () => {
     mutateAsync: createLoanCalculation,
     isPending,
     data: calculationResponse,
+    error,
   } = useCreateLoanCalculation();
   const { handleSubmit, formState, setValue, watch } = useLoanCalculationForm();
   const watchedIndustryId = watch("industryId");
   const monthlyRevenue = watch("monthlyRevenue");
   const loanAmount = watch("loanAmount");
 
+  console.log(error);
   const onSubmit = (values: FormType) => {
     createLoanCalculation(values);
   };
