@@ -1,12 +1,13 @@
 import useCreateLoanCalculation from "@/api/hooks/useCreateLoanCalculation";
 import useIndustries from "@/api/hooks/useIndustries";
 import { Button } from "@/components/ui/button";
-import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
+import { Field, FieldDescription } from "@/components/ui/field";
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
 } from "@/components/ui/input-group";
+import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -32,8 +33,7 @@ const CalculationForm: FC<Props> = () => {
     isPending,
     data: calculationResponse,
   } = useCreateLoanCalculation();
-  const { handleSubmit, register, formState, setValue, watch } =
-    useLoanCalculationForm();
+  const { handleSubmit, formState, setValue, watch } = useLoanCalculationForm();
   const watchedIndustryId = watch("industryId");
   const monthlyRevenue = watch("monthlyRevenue");
   const loanAmount = watch("loanAmount");
@@ -49,92 +49,104 @@ const CalculationForm: FC<Props> = () => {
         calculationResponse={calculationResponse}
       />
       <div className="h-4" />
-      <h4 className="font-bold">Company information</h4>
-
-      <Field>
-        <FieldLabel className="w-full" htmlFor="industryId">
-          Industry
-        </FieldLabel>
-        <Select
-          onValueChange={(val) => setValue("industryId", val as "hotel")}
-          value={watchedIndustryId}
-        >
-          <SelectTrigger data-testid="industryId" className="w-45">
-            <SelectValue placeholder={"Select industry"} />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectGroup>
-              {industries?.data.map(({ id, name }) => {
-                return (
-                  <SelectItem key={id} value={id}>
-                    {name}
-                  </SelectItem>
-                );
-              })}
-            </SelectGroup>
-          </SelectContent>
-        </Select>
-        <FieldDescription>
-          {formState.errors.industryId?.message}
-        </FieldDescription>
-      </Field>
-      <Field>
-        <FieldLabel htmlFor="monthlyRevenue">Monthly Revenue</FieldLabel>
-        <InputGroup>
-          <InputGroupInput
-            data-testid="monthlyRevenue"
-            id="monthlyRevenue"
-            value={monthlyRevenue ? formatCurrency(monthlyRevenue) : undefined}
-            placeholder="123 456"
-            onChange={(e) =>
-              setValue("monthlyRevenue", parseCurrency(e.target.value), {
-                shouldValidate: true,
-              })
+      <h4 className="font-bold pb-2">Company information</h4>
+      <div className="flex flex-col gap-2">
+        <Field>
+          <Label className="w-full" htmlFor="industryId">
+            Industry
+          </Label>
+          <Select
+            onValueChange={(val) =>
+              setValue("industryId", val as "hotel", { shouldValidate: true })
             }
-          />
-          <InputGroupAddon align="inline-end">kr</InputGroupAddon>
-        </InputGroup>
+            value={watchedIndustryId}
+          >
+            <SelectTrigger data-testid="industryId" className="w-45">
+              <SelectValue placeholder={"Select industry"} />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                {industries?.data.map(({ id, name }) => {
+                  return (
+                    <SelectItem key={id} value={id}>
+                      {name}
+                    </SelectItem>
+                  );
+                })}
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+          <FieldDescription className="text-red-400">
+            {formState.errors.industryId?.message}
+          </FieldDescription>
+        </Field>
+        <Field>
+          <Label htmlFor="monthlyRevenue">Monthly Revenue</Label>
+          <InputGroup>
+            <InputGroupInput
+              data-testid="monthlyRevenue"
+              id="monthlyRevenue"
+              value={
+                monthlyRevenue ? formatCurrency(monthlyRevenue) : undefined
+              }
+              placeholder="123 456"
+              onChange={(e) =>
+                setValue("monthlyRevenue", parseCurrency(e.target.value), {
+                  shouldValidate: true,
+                })
+              }
+            />
+            <InputGroupAddon align="inline-end">kr</InputGroupAddon>
+          </InputGroup>
 
-        <FieldDescription>
-          {formState.errors.monthlyRevenue?.message}
-        </FieldDescription>
-      </Field>
-      <h4 className="font-bold">Loan Request</h4>
-      <Field>
-        <FieldLabel htmlFor="loanAmount">Loan Amount</FieldLabel>
-        <InputGroup>
-          <InputGroupInput
-            placeholder="123 456"
-            id="loanAmount"
-            value={loanAmount ? formatCurrency(loanAmount) : undefined}
-            onChange={(e) =>
-              setValue("loanAmount", parseCurrency(e.target.value), {
-                shouldValidate: true,
-              })
-            }
-          />
-          <InputGroupAddon align="inline-end">kr</InputGroupAddon>
-        </InputGroup>
+          <FieldDescription className="text-red-400">
+            {formState.errors.monthlyRevenue?.message}
+          </FieldDescription>
+        </Field>
+      </div>
 
-        <FieldDescription>
-          {formState.errors.loanAmount?.message}
-        </FieldDescription>
-      </Field>
-      <Field>
-        <FieldLabel htmlFor="loanTermMonths">Repayment duration</FieldLabel>
-        <InputGroup>
-          <InputGroupInput
-            placeholder="6"
-            id="loanTermMonths"
-            {...register("loanTermMonths", { valueAsNumber: true })}
-          />
-          <InputGroupAddon align="inline-end">months</InputGroupAddon>
-        </InputGroup>
+      <h4 className="font-bold pb-2">Loan Request</h4>
+      <div className="flex flex-col gap-2">
+        <Field>
+          <Label htmlFor="loanAmount">Loan Amount</Label>
+          <InputGroup>
+            <InputGroupInput
+              placeholder="123 456"
+              id="loanAmount"
+              value={loanAmount ? formatCurrency(loanAmount) : undefined}
+              onChange={(e) =>
+                setValue("loanAmount", parseCurrency(e.target.value), {
+                  shouldValidate: true,
+                })
+              }
+            />
+            <InputGroupAddon align="inline-end">kr</InputGroupAddon>
+          </InputGroup>
 
-        <FieldDescription>
-          {formState.errors.loanTermMonths?.message}
-        </FieldDescription>
-      </Field>
+          <FieldDescription className="text-red-400">
+            {formState.errors.loanAmount?.message}
+          </FieldDescription>
+        </Field>
+        <Field>
+          <Label htmlFor="loanTermMonths">Repayment duration</Label>
+          <InputGroup>
+            <InputGroupInput
+              placeholder="6"
+              id="loanTermMonths"
+              onChange={(e) =>
+                setValue("loanTermMonths", Number(e.target.value), {
+                  shouldValidate: true,
+                })
+              }
+            />
+            <InputGroupAddon align="inline-end">months</InputGroupAddon>
+          </InputGroup>
+
+          <FieldDescription className="text-red-400">
+            {formState.errors.loanTermMonths?.message}
+          </FieldDescription>
+        </Field>
+      </div>
       <div className="flex justify-end pt-4">
         <Button
           className={"w-full cursor-pointer bg-purple-700 hover:bg-purple-500"}

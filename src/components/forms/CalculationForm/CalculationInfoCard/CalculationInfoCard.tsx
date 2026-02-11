@@ -84,9 +84,9 @@ const CalculationInfoCard: FC<Props> = ({ calculationResponse, isLoading }) => {
       isLoading={isLoading}
       descriptions={descriptions}
       badgeLabel={badge}
-      className={cn("bg-gray-300", {
-        "bg-red-300": status === "not_approved",
-        "bg-green-300": status === "approved",
+      className={cn("bg-gray-200", {
+        "bg-red-200": status === "not_approved",
+        "bg-green-200": status === "approved",
       })}
     />
   );
