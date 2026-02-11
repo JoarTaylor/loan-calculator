@@ -13,7 +13,6 @@ const useCreateLoanCalculation = () => {
     {
       mutationFn: api.loans.calculate,
       onError: (e) => {
-        console.log(e);
         toast.error(e.messages.join(", "));
       },
     }
